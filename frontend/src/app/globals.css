@@ -1,7 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-    --font-sans: var(--font-inter);
-    --font-serif: var(--font-instrument-serif);
-    --font-mono: var(--font-jetbrains-mono);
+  --font-display: var(--font-syne), sans-serif;
+  --font-sans: var(--font-space-grotesk), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-glass: var(--surface-glass);
+  --color-rim: var(--border-highlight);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--accent-primary);
+  --color-glow: var(--ambient-glow);
 }
