@@ -98,7 +98,7 @@ async def about_check():
         "highlight": "Smart India Hackathon (SIH) participant — built a spatio-temporal flood forecasting pipeline",
         "links": {
             "github": "https://github.com/Lolit-Bairiganjan?tab=overview&from=2026-12-01&to=2026-12-13",
-            "linkedin": "www.linkedin.com/in/lolit-bairiganjan-332038283",
+            "linkedin": "https://www.linkedin.com/in/lolit-bairiganjan-332038283",
             "leetcode": "https://leetcode.com/u/MalevolentExpansion-RECURSIONN/",
             "email": "wolfrainegaming.you@gmail.com",
         },

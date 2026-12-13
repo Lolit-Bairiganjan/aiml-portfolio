@@ -37,6 +37,19 @@ interface AboutData {
   links: SocialLinks;
 }
 
+interface Project {
+  id: string;
+  title: string;
+  category: string;
+  primary_tech: string[];
+  summary: string;
+  featured: boolean;
+}
+
+interface ProjectResponse {
+  items: Project[];
+}
+
 export default function Home() {
   return (
     <main>
