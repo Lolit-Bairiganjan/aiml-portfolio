@@ -13,3 +13,38 @@
   --color-accent: var(--accent-primary);
   --color-glow: var(--ambient-glow);
 }
+
+:root {
+  /* Sumeru — Akasha Daylight (Light Mode) */
+  --bg-canvas: #f2f8f4;
+  --surface-glass: rgba(255, 255, 255, 0.65);
+  --border-highlight: rgba(5, 150, 105, 0.22);
+  --text-primary: #0f2419;
+  --text-muted: #426352;
+  --accent-primary: #059669;
+  --ambient-glow: rgba(16, 185, 129, 0.22);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Inazuma — Electro-Sakura (Dark Mode) */
+  --bg-canvas: #0b0d1a;
+  --surface-glass: rgba(20, 18, 41, 0.58);
+  --border-highlight: rgba(255, 62, 138, 0.25);
+  --text-primary: #f8f5ff;
+  --text-muted: #b8b2d8;
+  --accent-primary: #ff3e8a;
+  --ambient-glow: rgba(157, 78, 221, 0.28);
+  color-scheme: dark;
+}
+
+@layer components {
+    .glass {
+        background-color: var(--surface-glass);
+        backdrop-filter: blur(16px) saturate(160%);
+        border: 1px solid var(--border-highlight);
+        box-shadow:
+            0 8px 32px 0 var(--ambient-glow),
+            inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+    }
+}

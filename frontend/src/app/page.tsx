@@ -61,7 +61,7 @@ async function HeroSection() {
   const aboutData: AboutData = await aboutRes.json();
   return (
     <section>
-      <h1 className="font-display text-5xl text-[#fdf0d5]">{aboutData.name}</h1>
+      <h1 className="font-display text-5xl text-ink">{aboutData.name}</h1>
       <p>{aboutData.bio}</p>
     </section>
   )
