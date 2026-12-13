@@ -1,4 +1,42 @@
 
+interface Education {
+  college: string;
+  degree: string;
+  graduation_year: number;
+  location: string;
+}
+
+interface Availability {
+  open_to_work: boolean;
+  status_text: string;
+}
+
+interface Skills {
+  aiml: string[];
+  backend: string[];
+  frontend: string[];
+  programming_languages: string[];
+}
+
+interface SocialLinks {
+  github: string;
+  linkedin: string;
+  leetcode: string;
+  email: string;
+}
+
+interface AboutData {
+  name: string;
+  role: string;
+  tagline: string;
+  bio: string;
+  education: Education;
+  availability: Availability;
+  skills: Skills;
+  highlight: string;
+  links: SocialLinks;
+}
+
 export default function Home() {
   return (
     <main>
