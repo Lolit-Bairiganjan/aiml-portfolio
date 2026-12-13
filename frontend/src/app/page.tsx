@@ -1,7 +1,78 @@
+import { Suspense } from "react";
+
+interface Education {
+  college: string;
+  degree: string;
+  graduation_year: number;
+  location: string;
+}
+
+interface Availability {
+  open_to_work: boolean;
+  status_text: string;
+}
+
+interface Skills {
+  aiml: string[];
+  backend: string[];
+  frontend: string[];
+  programming_languages: string[];
+}
+
+interface SocialLinks {
+  github: string;
+  linkedin: string;
+  leetcode: string;
+  email: string;
+}
+
+interface AboutData {
+  name: string;
+  role: string;
+  tagline: string;
+  bio: string;
+  education: Education;
+  availability: Availability;
+  skills: Skills;
+  highlight: string;
+  links: SocialLinks;
+}
+
+interface Project {
+  id: string;
+  title: string;
+  category: string;
+  primary_tech: string[];
+  summary: string;
+  featured: boolean;
+}
+
+interface ProjectResponse {
+  items: Project[];
+}
+
+async function HeroSection() {
+  const aboutRes = await fetch("http://localhost:8000/about", {cache: "no-store"});
+
+  if (!aboutRes.ok) {
+    return "Error: Invalid server response!";
+  }
+
+  const aboutData: AboutData = await aboutRes.json();
+  return (
+    <section>
+      <h1 className="font-display text-5xl text-[#fdf0d5]">{aboutData.name}</h1>
+      <p>{aboutData.bio}</p>
+    </section>
+  )
+}
 
 export default function Home() {
   return (
     <main>
+      <Suspense fallback={<div>Loading...</div>}>
+        <HeroSection/>
+      </Suspense>
       <section id="home">
         <p>HELLO, WORLD!</p>
         <h1>Building things that think.</h1>
