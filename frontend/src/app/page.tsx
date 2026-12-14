@@ -61,15 +61,42 @@ async function HeroSection() {
   const aboutData: AboutData = await aboutRes.json();
   return (
     <section>
-      
-      <div className="perspective-[800px] w-fit m-4 z-50">
-        <h1 className="m-16 rotate-y-15 rotate-x-3 font-display text-5xl text-ink">{aboutData.name}</h1>
-        <div className="glass rotate-y-15 rotate-x-3 w-fit p-4 m-6 rounded-3xl">
-          <p><b>Role: </b>{aboutData.role}</p>
-          <p><b>College: </b>{aboutData.education.college}</p>
-          <p><b>Course: </b>{aboutData.education.degree}</p>
-          <p><b>Graduation Year: </b>{aboutData.education.graduation_year}</p>
-          <p><b>Availability: </b>{aboutData.availability.status_text}</p>
+      <div className="flex justify-around justify-items-center">
+        <div className="w-fit m-4 z-10">
+          <div className="flex gap-2 m-16 font-display text-5xl text-ink">
+            <h1>
+              {aboutData.name}
+            </h1>
+            <div className="flex gap-1 content-end items-end">
+              <a 
+              href={aboutData.links.linkedin}
+              target="_blank"
+              rel="noopener noreferer"
+              aria-label="LinkedIn"
+              className="transition-colors duration-300 ease-in hover:text-accent">
+                <i className="fi fi-brands-linkedin text-xl leading-none" />
+              </a>
+
+              <a 
+              href={aboutData.links.github}
+              target="_blank"
+              rel="noopener noreferer"
+              aria-label="Github"
+              className="transition-colors duration-300 ease-in hover:text-accent">
+                <i className="fi fi-brands-github text-xl leading-none"></i>
+              </a>
+            </div>
+          </div>
+          <div className="glass w-fit p-4 m-6 rounded-3xl">
+            <p><b>Role: </b>{aboutData.role}</p>
+            <p><b>College: </b>{aboutData.education.college}</p>
+            <p><b>Course: </b>{aboutData.education.degree}</p>
+            <p><b>Graduation Year: </b>{aboutData.education.graduation_year}</p>
+            <p><b>Availability: </b>{aboutData.availability.status_text}</p>
+          </div>
+        </div>
+        <div className="w-3xl self-center">
+          <p>{aboutData.bio}</p>
         </div>
       </div>
     </section>
@@ -80,7 +107,7 @@ export default function Home() {
   return (
     <main>
       <Suspense fallback={<div>Loading...</div>}>
-        <HeroSection/>
+          <HeroSection/>
       </Suspense>
     </main>
   );

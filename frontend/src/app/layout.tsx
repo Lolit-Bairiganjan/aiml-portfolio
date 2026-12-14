@@ -2,6 +2,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import ThemeProvider from "@/components/ThemeProvider";
 import { Syne, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import "@flaticon/flaticon-uicons/css/brands/all.css";
 
 const syne = Syne({
   subsets: ["latin"],
