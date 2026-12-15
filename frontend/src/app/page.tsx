@@ -61,13 +61,13 @@ async function HeroSection() {
   const aboutData: AboutData = await aboutRes.json();
   return (
     <section>
-      <div className="flex justify-around justify-items-center">
-        <div className="w-fit m-4 z-10">
-          <div className="flex gap-2 m-16 font-display text-5xl text-ink">
+      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-10 lg:gap-16">
+        <div className="flex-1 min-w-0 space-y-6">
+          <div>
             <h1>
               {aboutData.name}
             </h1>
-            <div className="flex gap-1 content-end items-end">
+            <div className="flex gap-1 items-end">
               <a 
               href={aboutData.links.linkedin}
               target="_blank"
@@ -87,7 +87,7 @@ async function HeroSection() {
               </a>
             </div>
           </div>
-          <div className="glass w-fit p-4 m-6 rounded-3xl">
+          <div className="glass rounded-3xl max-w-xl p-5 sm:p-6 space-y-5">
             <p><b>Role: </b>{aboutData.role}</p>
             <p><b>College: </b>{aboutData.education.college}</p>
             <p><b>Course: </b>{aboutData.education.degree}</p>
@@ -95,7 +95,7 @@ async function HeroSection() {
             <p><b>Availability: </b>{aboutData.availability.status_text}</p>
           </div>
         </div>
-        <div className="w-3xl self-center">
+        <div className="max-w-xl lg:flex-1 min-w-0">
           <p>{aboutData.bio}</p>
         </div>
       </div>
@@ -105,7 +105,7 @@ async function HeroSection() {
 
 export default function Home() {
   return (
-    <main>
+    <main className="relative mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
       <Suspense fallback={<div>Loading...</div>}>
           <HeroSection/>
       </Suspense>
