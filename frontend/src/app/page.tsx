@@ -123,7 +123,7 @@ async function HeroSection() {
             </dl>
           </div>
         </div>
-        <div className="max-w-xl lg:flex-1 min-w-0">
+        <div className="mx-auto lg:mx-0 max-w-xl lg:flex-1 min-w-0">
           <p className="text-accent font-mono font-bold text-[clamp(1.25rem,0.75rem+1.25vw,3rem)]">About</p>
           <p>{aboutData.bio}</p>
         </div>
