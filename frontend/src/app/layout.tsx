@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import ThemeProvider from "@/components/ThemeProvider";
 import { Syne, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "@flaticon/flaticon-uicons/css/brands/all.css";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -32,7 +33,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           defaultTheme="system"
           enableSystem  
         >
-          <Navbar/>
+          <header className="sticky top-4 z-50 flex justify-center gap-3 sm:gap-4">
+            <Navbar/>
+            <ThemeToggle/>
+          </header>
           {children}
         </ThemeProvider>
       </body>
