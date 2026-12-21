@@ -1,50 +1,60 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 
-export default function ThemeToggle() {
-    const [mounted, setMounted] = useState(false);
-    const {setTheme, resolvedTheme, theme} = useTheme();
+const emptySubscribe = () => () => {};
 
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+const THEME_ORDER = ["system", "light", "dark"] as const;
+type ThemeMode = (typeof THEME_ORDER)[number];
+
+function getIconClasses(target: ThemeMode, current: string | undefined) {
+    if (current === target) {
+        return "opacity-100 rotate-0 scale-100";
+    }
+
+    const currentIndex = THEME_ORDER.indexOf((current as ThemeMode) ?? "system");
+    const nextTheme = THEME_ORDER[(currentIndex + 1) % THEME_ORDER.length];
+
+    // Waiting icon sits at -45deg so it enters clockwise (-45 -> 0);
+    // the just-exited icon rests at +45deg (0 -> +45).
+    return target === nextTheme
+        ? "opacity-0 -rotate-45 scale-50"
+        : "opacity-0 rotate-45 scale-50";
+}
+
+export default function ThemeToggle() {
+
+    const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+    const { setTheme, theme } = useTheme();
 
     if (!mounted) {
         return (
             <button
-                className="glass rounded-full inline-flex items-center justify-center cursor-pointer size-10"
+                className="glass rounded-full inline-flex items-center justify-center cursor-default size-10"
                 type="button"
                 disabled
-            >0</button>
+                aria-hidden="true"
+            />
         );
     }
 
+    const currentIndex = THEME_ORDER.indexOf((theme as ThemeMode) ?? "system");
+    const nextTheme = THEME_ORDER[(currentIndex + 1) % THEME_ORDER.length];
+
     return (
         <button
-            className="glass rounded-full inline-flex items-center justify-center cursor-pointer size-10"
+            className="glass rounded-full inline-flex items-center justify-center cursor-pointer size-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             type="button"
-            onClick={() => {
-                if (theme === "system") {
-                    setTheme("light");
-                }
-                else if (theme === "light") {
-                    setTheme("dark");
-                }
-                else {
-                    setTheme("system");
-                }
-            }}
+            aria-label={`Theme: ${theme ?? "system"}. Switch to ${nextTheme}.`}
+            onClick={() => setTheme(nextTheme)}
         >
             <span className="relative size-5 pointer-events-none">
                 <svg
                     viewBox="0 0 24 24"
                     fill="currentColor"
                     aria-hidden="true"
-                    className={`absolute inset-0 size-5 text-[#c678ff] motion-safe:transition-all duration-500 ease-out ${
-                        theme === "dark" ? "opacity-100 rotate-0 scale-100" : "opacity-0 rotate-90 scale-50"
-                    }`}
+                    className={`absolute inset-0 size-5 text-[#c678ff] motion-safe:transition-all duration-500 ease-out ${getIconClasses("dark", theme)}`}
                 >
                     <g transform="rotate(0 12 12)">
                         <path d="M12 10.8c3.6-.5 5.4-4.5.3-8.4 4.8.4 8.2 3.8 9 8.2-1.1-1.7-2.2-2.7-2.8-2.7 1 2.4-.2 5.4-2.8 6.6 1.2-1.4.6-3.1-1.8-3.1-1.2 0-1.9-.2-1.9-.6Z" />
@@ -62,9 +72,7 @@ export default function ThemeToggle() {
                     viewBox="0 0 24 24"
                     fill="currentColor"
                     aria-hidden="true"
-                    className={`absolute inset-0 size-5 text-[#65a30d] dark:text-[#84cc16] motion-safe:transition-all duration-500 ease-out ${
-                        theme === "light" ? "opacity-100 rotate-0 scale-100" : "opacity-0 rotate-90 scale-50"
-                    }`}
+                    className={`absolute inset-0 size-5 text-[#65a30d] dark:text-[#84cc16] motion-safe:transition-all duration-500 ease-out ${getIconClasses("light", theme)}`}
                 >
                     {/* Outer heart vine */}
                     <path
@@ -91,9 +99,7 @@ export default function ThemeToggle() {
                 <svg
                     viewBox="0 0 24 24"
                     aria-hidden="true"
-                    className={`absolute inset-0 size-5 motion-safe:transition-all duration-500 ease-out ${
-                        theme === "system" ? "opacity-100 rotate-0 scale-100" : "opacity-0 rotate-90 scale-50"
-                    }`}
+                    className={`absolute inset-0 size-5 motion-safe:transition-all duration-500 ease-out ${getIconClasses("system", theme)}`}
                 >
                     <defs>
                         <linearGradient id="system-element-grad" x1="0%" y1="0%" x2="100%" y2="100%">
