@@ -32,7 +32,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           attribute="data-theme"
           defaultTheme="system"
           enableSystem
-          disableTransitionOnChange
         >
           <header className="sticky top-4 z-50 flex justify-center gap-3 sm:gap-4">
             <Navbar/>
